@@ -1,26 +1,398 @@
 @import "tailwindcss";
 
 :root {
+  /* Captain Portage Brand Colors */
+  --cp-primary: #0065B3;
+  --cp-secondary: #7BC340;
+  --cp-white: #FFFFFF;
+  --cp-dark: #0A1A2E;
+  --cp-slate: #364557;
+  --cp-light: #F0F3F5;
+  
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0A1A2E;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  
+  /* Brand colors */
+  --color-primary: #0065B3;
+  --color-secondary: #7BC340;
+  --color-dark: #0A1A2E;
+  --color-slate: #364557;
+  --color-light: #F0F3F5;
+  
+  /* Font families */
+  --font-spartan: var(--font-league-spartan);
+  --font-poppins: var(--font-poppins);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-league-spartan), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+h1 {
+  line-height: 0.95;
+}
+
+h2 {
+  line-height: 1.05;
+}
+
+h3, h4 {
+  line-height: 1.1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cp-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cp-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cp-dark);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--cp-primary);
+  outline-offset: 2px;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3s ease-in-out infinite;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: #0065B3;
+  color: white;
+}
+
+/* Card hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Pricing page styles ─── */
+
+/* Gradient text */
+.pricing-gradient-text {
+  background: linear-gradient(135deg, #7BC340 0%, #a8e063 50%, #7BC340 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Floating orbs */
+.pricing-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.pricing-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: #7BC340;
+  top: -10%;
+  right: -5%;
+  animation: orbFloat1 8s ease-in-out infinite;
+}
+
+.pricing-orb-2 {
+  width: 350px;
+  height: 350px;
+  background: #0065B3;
+  bottom: 10%;
+  left: -5%;
+  animation: orbFloat2 10s ease-in-out infinite;
+}
+
+.pricing-orb-3 {
+  width: 250px;
+  height: 250px;
+  background: #7BC340;
+  bottom: -5%;
+  right: 30%;
+  animation: orbFloat3 7s ease-in-out infinite;
+}
+
+.pricing-orb-4 {
+  width: 400px;
+  height: 400px;
+  background: #0065B3;
+  top: 20%;
+  right: -10%;
+  animation: orbFloat2 9s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(1.05); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -25px) scale(1.08); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-15px, -20px); }
+}
+
+/* Green glow on pricing card */
+.pricing-glow {
+  box-shadow: 0 0 0 0 rgba(123, 195, 64, 0);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px 0 rgba(123, 195, 64, 0.1); }
+  50% { box-shadow: 0 0 30px 8px rgba(123, 195, 64, 0.2); }
+}
+
+/* Strikethrough animation */
+.pricing-strikethrough {
+  position: relative;
+  display: inline-block;
+}
+
+.pricing-strikethrough::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 4px;
+  background: #ef4444;
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+/* ─── About page styles ─── */
+
+/* Dot grid pattern */
+.about-dot-grid {
+  background-image: radial-gradient(circle, rgba(123, 195, 64, 0.15) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Animated gradient border for value cards */
+.about-value-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+
+.about-value-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, transparent 40%, #7BC340 50%, #0065B3 60%, transparent 70%);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.about-value-card:hover::before {
+  opacity: 1;
+  animation: borderSweep 2s linear infinite;
+}
+
+.about-value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px -12px rgba(0, 101, 179, 0.15);
+}
+
+@keyframes borderSweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating tag animation */
+.about-float-tag {
+  animation: floatTag 4s ease-in-out infinite;
+}
+
+.about-float-tag-delay {
+  animation: floatTag 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(1deg); }
+  75% { transform: translateY(4px) rotate(-1deg); }
+}
+
+/* Mission quote mark pulse */
+.about-quote-mark {
+  animation: quotePulse 3s ease-in-out infinite;
+}
+
+@keyframes quotePulse {
+  0%, 100% { opacity: 0.10; transform: scale(1); }
+  50% { opacity: 0.18; transform: scale(1.04); }
+}
+
+/* Mesh gradient hero */
+.about-mesh-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 101, 179, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(123, 195, 64, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(0, 101, 179, 0.15) 0%, transparent 50%);
+}
+
+/* Slide-in from bottom (staggered children) */
+.about-stagger > :nth-child(1) { animation: aboutSlideUp 0.6s 0.1s ease-out both; }
+.about-stagger > :nth-child(2) { animation: aboutSlideUp 0.6s 0.2s ease-out both; }
+.about-stagger > :nth-child(3) { animation: aboutSlideUp 0.6s 0.3s ease-out both; }
+.about-stagger > :nth-child(4) { animation: aboutSlideUp 0.6s 0.4s ease-out both; }
+
+@keyframes aboutSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── FAQ page styles ─── */
+
+/* FAQ number badge gradient */
+.faq-number-badge {
+  background: linear-gradient(135deg, #0065B3, #7BC340);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* FAQ accordion item hover */
+.faq-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -8px rgba(0, 101, 179, 0.12);
+  border-color: rgba(0, 101, 179, 0.12);
+}
+
+.faq-item[data-open="true"] {
+  border-color: rgba(123, 195, 64, 0.3);
+  box-shadow: 0 12px 40px -8px rgba(123, 195, 64, 0.1);
+}
+
+/* FAQ category pill */
+.faq-pill {
+  transition: all 0.3s ease;
+}
+
+.faq-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -4px rgba(0, 101, 179, 0.15);
+}
+
+/* FAQ answer reveal */
+.faq-answer-enter {
+  animation: faqReveal 0.35s ease-out both;
+}
+
+@keyframes faqReveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FAQ stagger for cards */
+.faq-stagger > :nth-child(1) { animation: aboutSlideUp 0.5s 0.05s ease-out both; }
+.faq-stagger > :nth-child(2) { animation: aboutSlideUp 0.5s 0.1s ease-out both; }
+.faq-stagger > :nth-child(3) { animation: aboutSlideUp 0.5s 0.15s ease-out both; }
+.faq-stagger > :nth-child(4) { animation: aboutSlideUp 0.5s 0.2s ease-out both; }
+.faq-stagger > :nth-child(5) { animation: aboutSlideUp 0.5s 0.25s ease-out both; }
+.faq-stagger > :nth-child(6) { animation: aboutSlideUp 0.5s 0.3s ease-out both; }
+.faq-stagger > :nth-child(7) { animation: aboutSlideUp 0.5s 0.35s ease-out both; }
+.faq-stagger > :nth-child(8) { animation: aboutSlideUp 0.5s 0.4s ease-out both; }
+.faq-stagger > :nth-child(9) { animation: aboutSlideUp 0.5s 0.45s ease-out both; }
+.faq-stagger > :nth-child(10) { animation: aboutSlideUp 0.5s 0.5s ease-out both; }
+
+/* Floating question marks */
+.faq-float-mark {
+  animation: faqFloat 6s ease-in-out infinite;
+}
+
+.faq-float-mark-alt {
+  animation: faqFloat 6s ease-in-out 2s infinite;
+}
+
+@keyframes faqFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.08; }
+  50% { transform: translateY(-20px) rotate(10deg); opacity: 0.15; }
 }
